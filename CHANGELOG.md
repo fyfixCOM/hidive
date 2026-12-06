@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/fyfixCOM/hidive/compare/v1.1.0...v1.2.0) (2026-12-06)
+
+### ✨ New Features
+
+* Add seek, watch from start, rate dialog and bundle tracker patches ([b9d51b8](https://github.com/fyfixCOM/hidive/commit/b9d51b89858741c5c149b587cc07ee35c5d33e6d))
+
 ## [1.1.0](https://github.com/fyfixCOM/hidive/compare/v1.0.0...v1.1.0) (2026-12-06)
 
 ### ✨ New Features
