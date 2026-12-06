@@ -116,4 +116,63 @@ object Fingerprints {
         returnType = "V",
         parameters = listOf("Ljava/lang/Object;"),
     )
+
+    /**
+     * The player offers its "Watch from start" button only while this returns
+     * true. It reads the matching toggle, which the app turns on for every
+     * player it creates.
+     */
+    object IsWatchFromStartMarkerEnabledFingerprint : Fingerprint(
+        definingClass = "Lcom/diceplatform/doris/ui/view/components/shared/skipmarker/base/BaseSkipMarkerView;",
+        name = "isWatchFromStartMarkerEnabled",
+        returnType = "Z",
+        parameters = emptyList(),
+    )
+
+    /**
+     * The intervals the skip forward and skip backward buttons use for video
+     * on demand. The app takes them from its server side configuration and
+     * falls back to 30 seconds.
+     */
+    object GetSeekIntervalVodFingerprint : Fingerprint(
+        definingClass = "Lcom/vesper/sdk/android/settings/PlayerSettings;",
+        name = "getSeekIntervalVod\$vesper_sdk_release",
+        returnType = "Lcom/diceplatform/doris/entity/SeekInterval;",
+        parameters = emptyList(),
+    )
+
+    /**
+     * The same intervals for live streams.
+     */
+    object GetSeekIntervalLiveFingerprint : Fingerprint(
+        definingClass = "Lcom/vesper/sdk/android/settings/PlayerSettings;",
+        name = "getSeekIntervalLive\$vesper_sdk_release",
+        returnType = "Lcom/diceplatform/doris/entity/SeekInterval;",
+        parameters = emptyList(),
+    )
+
+    /**
+     * react-native-rate opens the Google Play in-app review flow here.
+     */
+    object RateAppFingerprint : Fingerprint(
+        definingClass = "Lcom/reactnativerate/RNRateModule;",
+        name = "rate",
+        returnType = "V",
+        parameters = listOf(
+            "Lcom/facebook/react/bridge/ReadableMap;",
+            "Lcom/facebook/react/bridge/Callback;",
+        ),
+    )
+
+    /**
+     * The React Native host asks for the path of the JavaScript bundle here.
+     * The method returns the bundle the app downloaded in the background when
+     * there is one, and the bundle of the installed app otherwise.
+     */
+    object OtaBundleJsFingerprint : Fingerprint(
+        definingClass = "Lcom/otahotupdate/OtaHotUpdate\$Companion;",
+        name = "bundleJS",
+        returnType = "Ljava/lang/String;",
+        parameters = listOf("Landroid/content/Context;", "Z"),
+    )
 }
