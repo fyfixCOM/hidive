@@ -103,4 +103,17 @@ object Fingerprints {
             "Lio/sentry/Sentry\$OptionsConfiguration;",
         ),
     )
+
+    /**
+     * The player resolves the skip marker that covers the current position
+     * and hands it to this method. It runs on every position update, but
+     * only reaches its show branch when a different marker becomes active,
+     * which is where the skip button appears.
+     */
+    object SetActiveMarkerFingerprint : Fingerprint(
+        definingClass = "Lcom/diceplatform/doris/ui/view/components/shared/skipmarker/base/BaseSkipMarkerView;",
+        name = "setActiveMarker",
+        returnType = "V",
+        parameters = listOf("Ljava/lang/Object;"),
+    )
 }

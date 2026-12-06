@@ -2,8 +2,9 @@
 
 Morphe patches for the [HIDIVE](https://www.hidive.com) anime streaming app (`com.hidive.android`).
 
-They remove client side video ads, keep picture-in-picture available, and switch off the
-analytics, attribution, marketing and crash reporting SDKs that the app starts itself.
+They remove client side video ads, keep picture-in-picture available, skip intros and credits
+automatically, and switch off the analytics, attribution, marketing and crash reporting SDKs
+that the app starts itself.
 
 This project is not affiliated with HIDIVE, AMC Networks, or the Morphe project.
 
@@ -21,11 +22,14 @@ Or add the repository by hand in Morphe Manager: `https://github.com/fyfixCOM/hi
 |---|---|---|
 | Disable video ads | On | The player never attaches an ad extension, so Google IMA pre-roll, mid-roll and post-roll ads are never requested. |
 | Always allow picture-in-picture | On | The player keeps PiP on even when the app's own configuration turns it off. PiP is still paused while casting. |
+| Auto-skip intro & credits | On | The player's skip button is triggered as soon as it appears, for intros, credits and recaps. The marker types can be chosen in the patch options. |
+| More playback speeds | On | 2x and 3x are added to the speed selector in the player settings, which the app limits to 0.5x, 1x and 1.5x. |
 | Disable analytics & tracking | On | mParticle and AppsFlyer are never started, so sessions, installs and in-app events are not reported. |
 | Disable data collection | On | The Firebase Analytics, Firebase Performance and Google Analytics collection flags in the manifest are switched off. |
 | Disable player telemetry | On | The player's Conviva plugin is stubbed, so playback quality and ad measurements are not reported. |
 | Disable Braze marketing | On | Braze is put into offline mode at startup, so promotional in-app messages and banners stop appearing and Braze push notifications stop working. |
 | Disable crash reporting | Off | The Sentry SDK is not initialised, so crash reports and breadcrumbs are not uploaded. |
+| Enable nerd stats | Off | The developer section hidden in the player settings is shown, which adds a switch for a live playback statistics overlay. |
 
 ## How to use
 
